@@ -1,0 +1,45 @@
+---
+// One row per method: a dot for the estimate, a bar for its interval when one was reported.
+// Rows without an interval get a hollow dot, so a missing interval is visible rather than hidden.
+interface Row { label: string; v: number; lo?: number; hi?: number; mark?: boolean }
+interface Props {
+  title: string;
+  note: string;
+  min: number;
+  max: number;
+  digits?: number;
+  better?: 'higher' | 'lower';
+  rows: Row[];
+  compact?: boolean;
+}
+const { title, note, min, max, digits = 3, better = 'higher', rows, compact = false } = Astro.props;
+const pct = (x: number) => `${(((x - min) / (max - min)) * 100).toFixed(2)}%`;
+const fmt = (x: number) => x.toFixed(digits);
+const id = `plot-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class:list={['plot', { compact }]} aria-labelledby={id}>
+  <figcaption id={id}>
+    <span class="plot-title">{title}</span>
+    <span class="plot-dir">{better === 'higher' ? 'higher is better' : 'lower is better'}</span>
+  </figcaption>
+  <ol class="plot-rows">
+    {rows.map((r) => (
+      <li class:list={['plot-row', { mark: r.mark }]}>
+        <span class="plot-label">{r.label}</span>
+        <span class="plot-track" aria-hidden="true">
+          {r.lo !== undefined && r.hi !== undefined && (
+            <span class="plot-ci" style={`left:${pct(r.lo)};width:calc(${pct(r.hi)} - ${pct(r.lo)})`} />
+          )}
+          <span class:list={['plot-dot', { open: r.lo === undefined }]} style={`left:${pct(r.v)}`} />
+        </span>
+        <span class="plot-value">
+          {fmt(r.v)}
+          {r.lo !== undefined && r.hi !== undefined && (
+            <span class="visually-hidden">, interval {fmt(r.lo)} to {fmt(r.hi)}</span>
+          )}
+        </span>
+      </li>
+    ))}
+  </ol>
+  {!compact && <p class="plot-note">{note}</p>}
+</figure>

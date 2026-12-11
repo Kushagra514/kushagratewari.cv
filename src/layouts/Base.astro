@@ -1,0 +1,74 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { person, links } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  reading?: boolean;
+  stage?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const {
+  title = `${person.name}: ML systems, measured honestly`,
+  description = `${person.line} ${person.about}`,
+  reading = false,
+  stage = false,
+  jsonLd,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.jpg', Astro.site);
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: person.url,
+  email: `mailto:${person.email}`,
+  jobTitle: 'B.E. Robotics and AI student',
+  description: `${person.line} ${person.about}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  knowsAbout: ['Machine learning systems', 'AI security', 'Generative AI', 'Conformal prediction', 'Graph neural networks'],
+  sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+};
+---
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#120c0e" />
+    <meta property="og:type" content={reading ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? personLd)} />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class:list={{ reading, stage }}>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="world" transition:persist="world" aria-hidden="true"><canvas></canvas></div>
+    <div class="veil" aria-hidden="true"></div>
+    <header class="top">
+      <a class="home" href="/">{person.name}</a>
+      <nav aria-label="Site">
+        <a class="opt" href="/#work" data-nav="work">Work</a>
+        <a class="opt" href="/#contact" data-nav="contact">Contact</a>
+        <button class="toggle" type="button" data-sound-toggle aria-pressed="false">Sound off</button>
+      </nav>
+    </header>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

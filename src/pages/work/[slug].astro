@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import IntervalPlot from '../../components/IntervalPlot.astro';
+import { person } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: `${d.title}: ${d.kicker}`,
+  description: d.summary,
+  author: { '@type': 'Person', name: person.name, url: person.url },
+  url: new URL(`/work/${entry.id}/`, Astro.site).href,
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+};
+---
+<Base title={`${d.title}: ${d.kicker} | ${person.name}`} description={d.summary} reading jsonLd={ld}>
+  <main id="content" class="article">
+    <a class="back" href={`/#${entry.id}`}>Back to the overview</a>
+    <article>
+      <h1>{d.title}</h1>
+      <p class="kicker">{d.kicker}</p>
+      <p class="facts">
+        {d.kind === 'hackathon' ? <span>Hackathon build</span> : <span>Project</span>}
+        {d.repo ? <a href={d.repo}>Code on GitHub</a> : <span>Private repository</span>}
+        {d.credit && <span>{d.credit}</span>}
+      </p>
+      <p class="summary">{d.summary}</p>
+      <IntervalPlot {...d.plot} />
+      <div class="prose"><Content /></div>
+      <p class="stack">Built with {d.stack.join(', ')}.</p>
+    </article>
+    <nav class="next" aria-label="More work">
+      {prev ? <a href={`/work/${prev.id}/`}><span>Previous</span><strong>{prev.data.title}</strong></a> : <span />}
+      {next ? <a href={`/work/${next.id}/`} style="text-align:right"><span>Next</span><strong>{next.data.title}</strong></a> : <a href="/#contact" style="text-align:right"><span>Next</span><strong>Write to me</strong></a>}
+    </nav>
+  </main>
+</Base>

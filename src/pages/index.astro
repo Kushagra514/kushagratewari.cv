@@ -1,0 +1,151 @@
+---
+import { SONGS as songs } from '../data/songs';
+// Home is a desk at night. The monitor shows the editor below (placed on the 3D screen with CSS3D), the cork
+// board holds the career, the notebook keeps what went the other way, the record player plays music made in
+// the browser, and the phone has the contact details. Everything readable is in this HTML, so the page works,
+// and is indexed, without the 3D room.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import IntervalPlot from '../components/IntervalPlot.astro';
+import { person, links, toolkit, hackathons, practice } from '../data/site';
+import { career } from '../data/career';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const projects = all.filter((w) => w.data.kind === 'project');
+const trace = all.find((w) => w.id === 'traceproof')!;
+const bold = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const files = [...projects, trace];
+// What the notebook, the board and the phone draw, handed to the scene as data.
+const deskData = {
+  notes: files.map((p) => ({ id: p.id, title: p.data.title, other: p.data.otherWay, caveat: p.data.caveat, stack: p.data.stack ?? [] })),
+  career,
+  contact: links.map((l) => ({ label: l.label, text: l.text })),
+  name: person.name,
+  runs: Object.fromEntries(files.map((p) => [p.id, { title: p.data.plot.title, better: p.data.plot.better, digits: p.data.plot.digits, rows: p.data.plot.rows }])),
+};
+---
+<Base stage>
+  <h1 class="visually-hidden">{person.name}: {person.line}</h1>
+
+  <div class="gate" data-gate>
+    <div class="gate-inner">
+      <p class="gate-line">I’m {person.name}. I build machine learning systems and measure them honestly. This is my desk.</p>
+      <div class="gate-actions">
+        <button type="button" class="gate-go" data-enter="sound">Switch on the lamp</button>
+        <button type="button" class="gate-quiet" data-enter="quiet">Switch it on quietly</button>
+      </div>
+      <p class="gate-note">With the lamp comes the sound of rain and a record. You can turn it off at any time.</p>
+      <a class="gate-skip" href="#screen" data-enter="skip">Skip to the work</a>
+    </div>
+  </div>
+
+  <div class="desk-layer" data-desk-layer></div>
+  <p class="hover-label" aria-hidden="true" data-hover-label></p>
+
+  <!-- The monitor: an editor with the work in it. -->
+  <div class="screen" id="screen" data-screen>
+    <div class="scr-bar">
+      <span class="scr-path">kushagra@desk: ~/work</span>
+      <span class="scr-playing" data-now-playing></span>
+      <time class="scr-clock" data-clock></time>
+    </div>
+    <nav class="scr-tree" aria-label="Files">
+      <ul>
+        <li><button type="button" data-file="about">about.md</button></li>
+        <li class="scr-dir"><span>projects</span>
+          <ul>{projects.map((p) => (<li><button type="button" data-file={p.id}>{p.id}</button></li>))}</ul>
+        </li>
+        <li class="scr-dir"><span>hackathons</span>
+          <ul>
+            <li><button type="button" data-file="traceproof">traceproof</button></li>
+            {hackathons.map((h) => (<li><a href={h.href}>{h.name.toLowerCase().replace(/\s+/g, '-')}</a></li>))}
+          </ul>
+        </li>
+        <li><button type="button" data-file="contact">contact.md</button></li>
+      </ul>
+    </nav>
+
+    <div class="scr-main">
+      <p class="scr-tab" data-tab>about.md</p>
+      <div class="scr-doc" data-doc>
+        <article class="file" data-pane="about" aria-labelledby="f-about">
+          <h2 tabindex="-1" id="f-about">{person.name}</h2>
+          <p class="file-kicker">{person.line}</p>
+          <p>{person.about} Each project here uses leakage-free splits, several seeds and a plain baseline, and the caveat sits next to the number it qualifies.</p>
+          <dl class="tools">{toolkit.map((t) => (<><dt>{t.area}</dt><dd>{t.items}</dd></>))}</dl>
+          <p class="file-aside">{practice}</p>
+          <p class="file-actions"><button type="button" class="file-run" data-file="ringbreaker">Open the first project</button></p>
+        </article>
+
+        {files.map((p) => (
+          <article class="file" data-pane={p.id} aria-labelledby={`f-${p.id}`} hidden>
+            <h2 tabindex="-1" id={`f-${p.id}`}>{p.data.title}</h2>
+            <p class="file-kicker">{p.data.kicker}</p>
+            <p set:html={bold(p.data.home)} />
+            {p.data.kind === 'project' && <IntervalPlot {...p.data.plot} compact />}
+            {p.data.credit && <p class="file-aside">{p.data.credit}</p>}
+            <p class="file-other"><span>Went the other way.</span> {p.data.otherWay}</p>
+            <p class="file-actions">
+              {p.data.kind === 'project' && <button type="button" class="file-run" data-run={p.id}>Run the evaluation</button>}
+              <a href={`/work/${p.id}/`}>Read the case study</a>
+              {p.data.repo ? <a class="quiet" href={p.data.repo}>Code on GitHub</a> : <span class="quiet">Private repository</span>}
+            </p>
+          </article>
+        ))}
+
+        <article class="file" data-pane="contact" aria-labelledby="f-contact" hidden>
+          <h2 tabindex="-1" id="f-contact">Let's talk</h2>
+          <p class="file-kicker">Looking for AI/ML and software internships.</p>
+          <ul class="contact">{links.map((l) => (<li><span>{l.label}</span><a href={l.href}>{l.text}</a></li>))}</ul>
+        </article>
+      </div>
+    </div>
+
+    <section class="scr-term" aria-label="Terminal">
+      <div class="scr-term-out" data-term role="log" aria-live="polite"></div>
+      <p class="scr-prompt"><span>~/work $</span><span class="scr-cursor" aria-hidden="true"></span></p>
+    </section>
+  </div>
+
+  <!-- Around the desk -->
+  <nav class="look" aria-label="Around the desk" data-look>
+    <button type="button" data-view="screen">Projects</button>
+    <button type="button" data-view="board">Career</button>
+    <button type="button" data-view="notebook">Notebook</button>
+    <button type="button" data-view="record">Music</button>
+    <button type="button" data-view="phone">Contact</button>
+  </nav>
+  <button type="button" class="back" data-back>Back to the desk</button>
+
+  <section class="panel panel-board" data-panel="board" aria-labelledby="p-board">
+    <h2 id="p-board">How I got here</h2>
+    <ol>{career.map((c) => (<li>{c.file ? <button type="button" data-open={c.file}>{c.title}</button> : <strong>{c.title}</strong>}<span>{c.note}{c.when ? `, ${c.when}` : ''}</span></li>))}</ol>
+  </section>
+
+  <section class="panel panel-notebook" data-panel="notebook" aria-labelledby="p-notebook">
+    <h2 id="p-notebook">What went the other way</h2>
+    <p class="panel-hint">One page for each project: the result that did not go my way, and the caveat on all of it.</p>
+    <div class="visually-hidden" aria-live="polite" data-note-text></div>
+    <div class="panel-row">
+      <button type="button" data-page="-1">Previous page</button>
+      <span data-page-num>1 of {files.length}</span>
+      <button type="button" data-page="1">Next page</button>
+    </div>
+  </section>
+
+  <section class="panel panel-record" data-panel="record" aria-labelledby="p-record">
+    <h2 id="p-record">Music</h2>
+    <ol class="queue">
+      {songs.map((x, i) => (<li><button type="button" data-song={i}><span>{x.title}</span> <em>{x.artist}</em></button></li>))}
+    </ol>
+    <p class="queue-note" data-spotify-ask>Plays through Spotify, which sets its cookies. Without a Spotify login each song is a 30-second preview.</p>
+    <div class="spotify-slot" data-spotify-slot></div>
+  </section>
+
+  <section class="panel panel-phone" data-panel="phone" aria-labelledby="p-phone">
+    <h2 id="p-phone">Contact</h2>
+    <ul class="contact">{links.map((l) => (<li><span>{l.label}</span><a href={l.href}>{l.text}</a></li>))}</ul>
+  </section>
+
+  <script type="application/json" id="desk-data" set:html={JSON.stringify(deskData)} />
+</Base>
