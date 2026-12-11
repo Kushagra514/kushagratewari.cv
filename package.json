@@ -8,8 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "cv": "weasyprint cv/cv.html public/kushagra-tewari-cv.pdf"
+    "astro": "astro"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",

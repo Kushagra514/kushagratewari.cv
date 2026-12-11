@@ -10,7 +10,7 @@ export const person = {
   url: 'https://kushagratewari.cv',
 };
 
-/** The one-page CV, built from cv/cv.html with `npm run cv`. */
+/** The one-page CV: Kushagra's own PDF. Replace public/kushagra-tewari-cv.pdf to update it. */
 export const cv = '/kushagra-tewari-cv.pdf';
 
 export const links = [
