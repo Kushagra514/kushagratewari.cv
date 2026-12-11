@@ -95,7 +95,7 @@ const deskData = {
 
         <article class="file" data-pane="contact" aria-labelledby="f-contact" hidden>
           <h2 tabindex="-1" id="f-contact">Let's talk</h2>
-          <p class="file-kicker">Looking for AI/ML and software internships.</p>
+          <p class="file-kicker">Open to AI/ML roles, in Bengaluru, remote or hybrid.</p>
           <ul class="contact">{links.map((l) => (<li><span>{l.label}</span><a href={l.href}>{l.text}</a></li>))}</ul>
         </article>
       </div>
@@ -114,12 +114,13 @@ const deskData = {
     <button type="button" data-view="notebook">Notebook</button>
     <button type="button" data-view="record">Music</button>
     <button type="button" data-view="phone">Contact</button>
+    <a href="/research/">Research</a>
   </nav>
   <button type="button" class="back" data-back>Back to the desk</button>
 
   <section class="panel panel-board" data-panel="board" aria-labelledby="p-board">
     <h2 id="p-board">How I got here</h2>
-    <ol>{career.map((c) => (<li>{c.file ? <button type="button" data-open={c.file}>{c.title}</button> : <strong>{c.title}</strong>}<span>{c.note}{c.when ? `, ${c.when}` : ''}</span></li>))}</ol>
+    <ol>{career.map((c) => (<li>{c.file ? <button type="button" data-open={c.file}>{c.title}</button> : <strong>{c.title}</strong>}<span>{c.note}{c.when && <em class="when">{c.when}</em>}</span></li>))}</ol>
   </section>
 
   <section class="panel panel-notebook" data-panel="notebook" aria-labelledby="p-notebook">

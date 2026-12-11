@@ -1,11 +1,11 @@
 // Everything the site says about Kushagra that is not a case study.
-// Every figure here is copied from his GitHub READMEs; nothing is rounded up or invented.
+// Figures come from his GitHub READMEs and roles from his LinkedIn; nothing is rounded up or invented.
 
 export const person = {
   name: 'Kushagra Tewari',
   line: 'I build ML systems end to end and measure them honestly.',
   about:
-    'B.E. Robotics and AI, Bengaluru. I work on AI security and generative AI, and I am looking for AI/ML and software internships.',
+    'B.E. Robotics and AI, Bengaluru. ROS and simulation intern at Spaceborn and on the founding team at Vyavahaar; before that, AI/ML intern at LettrBlack. Open to AI/ML roles.',
   email: 'kushagratewari.eng@gmail.com',
   url: 'https://kushagratewari.cv',
 };

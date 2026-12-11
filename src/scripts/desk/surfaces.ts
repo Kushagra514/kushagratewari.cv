@@ -9,7 +9,7 @@ import { NOTEBOOK } from '../../data/notebook';
 
 export interface DeskData {
   notes: { id: string; title: string; other: string; caveat: string; stack?: string[] }[];
-  career: { title: string; note: string; kind: 'study' | 'hackathon' | 'project' | 'next'; when?: string; file?: string }[];
+  career: { title: string; note: string; kind: 'study' | 'work' | 'hackathon' | 'project' | 'next'; when?: string; file?: string }[];
   contact: { label: string; text: string }[];
   name: string;
   runs: Record<string, { title: string; better: 'higher' | 'lower'; digits: number; rows: { label: string; v: number; lo?: number; hi?: number; mark?: boolean }[] }>;
@@ -44,16 +44,19 @@ function hand(x: CanvasRenderingContext2D, lines: string[], X: number, Y: number
 
 const PAPER: Record<string, [string, string]> = {
   study: ['#f2df98', '#3a3020'],
+  work: ['#d6e2ea', '#1d2a33'],
   hackathon: ['#f1ead9', '#2b2622'],
   project: ['#e8d7b8', '#2b2622'],
   next: ['#cfe2c6', '#21301f'],
 };
-const PINS: Record<string, string> = { study: '#d9a441', hackathon: '#c8493a', project: '#3f6fa6', next: '#4d8a55' };
+const PINS: Record<string, string> = { work: '#7a5aa6', study: '#d9a441', hackathon: '#c8493a', project: '#3f6fa6', next: '#4d8a55' };
 
 export function drawBoard(desk: Desk, data: DeskData) {
-  const cols = 4;
-  const xs = [-0.198, -0.066, 0.066, 0.198];
-  const ys = [0.13, -0.002, -0.134];
+  const cols = data.career.length > 12 ? 5 : 4;
+  const xs = cols === 5 ? [-0.216, -0.108, 0, 0.108, 0.216] : [-0.198, -0.066, 0.066, 0.198];
+  const [cw, ch] = cols === 5 ? [0.1, 0.066] : [0.112, 0.0735];
+  const rows = Math.ceil(data.career.length / cols);
+  const ys = rows <= 2 ? [0.075, -0.075] : [0.13, -0.002, -0.134];
   const r = rng(5);
   const pins: Vector3[] = [];
   data.career.forEach((c, i) => {
@@ -88,7 +91,7 @@ export function drawBoard(desk: Desk, data: DeskData) {
     const tex = new CanvasTexture(cv);
     tex.colorSpace = SRGBColorSpace; tex.anisotropy = 8;
     const tilt = (r() - 0.5) * 0.12;
-    const { pin, card } = pinCard(desk.room, tex, xs[col] + (r() - 0.5) * 0.012, ys[row] + (r() - 0.5) * 0.01, 0.112, 0.0735, tilt, PINS[c.kind]);
+    const { pin, card } = pinCard(desk.room, tex, xs[col] + (r() - 0.5) * 0.012, ys[row] + (r() - 0.5) * 0.01, cw, ch, tilt, PINS[c.kind]);
     pins.push(pin);
     if (c.file) desk.room.hits.set(`card:${c.file}`, card);
   });

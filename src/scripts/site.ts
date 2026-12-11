@@ -283,7 +283,7 @@ function speakPage() {
 
 const NAMES: Record<string, string> = {
   screen: 'Projects', keyboard: 'Projects', board: 'Career', notebook: 'What went the other way',
-  record: 'Music', tablet: 'Music', phone: 'Contact', lamp: 'The lamp', cat: 'Asleep', mug: 'Tea',
+  record: 'Music', tablet: 'Music', books: 'Research notes', phone: 'Contact', lamp: 'The lamp', cat: 'Asleep', mug: 'Tea',
 };
 
 function act(name: string) {
@@ -295,6 +295,7 @@ function act(name: string) {
     case 'record': if (desk?.view === 'record') toggleSongs(); else look('record'); break;
     case 'tablet': if (desk?.view === 'record') toggleSongs(); else look('record'); break;
     case 'phone': look('phone'); break;
+    case 'books': location.assign('/research/'); break;
     case 'lamp': desk?.setLamp(desk.lampOn ? 0 : 1, 0.35); sound?.click(); break;
     case 'cat': desk?.purr(); sound?.purr(); break;
     case 'mug': desk?.sip(); break;
@@ -569,7 +570,6 @@ function wire() {
   on('[data-back]', () => back());
   on('[data-page]', (el) => turn(Number(el.dataset.page)));
   on('[data-play]', () => togglePlay());
-  on('[data-spotify]', () => loadSpotify(0));
   on('[data-song]', (el) => loadSpotify(Number(el.dataset.song)));
   on('[data-next]', async () => { const s = await ensureSound(); s.record.skip(); if (!s.record.playing) togglePlay(true); });
   on('[data-mix]', (el) => sound?.setMix(el.dataset.mix as Mix, Number((el as HTMLInputElement).value)), 'input');
@@ -585,6 +585,16 @@ function wire() {
 }
 
 const HASH: Record<string, View> = { career: 'board', music: 'record', notebook: 'notebook', contact: 'phone' };
+
+// A link or an edited address that changes only the hash moves the camera too.
+window.addEventListener('hashchange', () => {
+  if (!onStage() || state === 'gate') return;
+  const id = location.hash.slice(1);
+  if (id && $(`[data-pane="${id}"]`) && id !== 'contact') openFile(id);
+  else if (HASH[id]) look(HASH[id]);
+  else if (id === 'screen') openFile('about');
+  else if (!id) look('desk');
+});
 
 function setupPage() {
   if (onStage()) {

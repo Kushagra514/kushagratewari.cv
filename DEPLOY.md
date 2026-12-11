@@ -68,7 +68,7 @@ npm run build && npm run preview
 
 ## Earlier versions
 
-`versions/forest/` keeps the rainy-forest-and-cabin version and `versions/field/` the point-field version of the home page, each runnable on its own for comparison.
+`versions/forest/` keeps the rainy-forest-and-cabin version and `versions/field/` the point-field version of the home page, each runnable on its own for comparison. Both stay on this machine and are not in the repository.
 They share this project's packages and are not part of the site build.
 
 ```bash

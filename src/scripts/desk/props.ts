@@ -488,10 +488,13 @@ export function buildRoom(): Room {
   // ---- Books and a plant on the right --------------------------------------------------------
   const books = [['#55665a', 0.2, 0.03, 0.15], ['#7a4636', 0.19, 0.028, 0.14], ['#3e4b62', 0.21, 0.034, 0.155]] as const;
   let by = DESK_Y;
+  const shelf = new Group();
+  root.add(shelf);
+  hits.set('books', shelf);
   books.forEach(([c, w, h, d], i) => {
     const b = shadowy(new Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.003), std({ color: c, roughness: 0.75 })));
     b.position.set(0.63 + i * 0.006, by + h / 2, -0.37); b.rotation.y = 0.08 * (i - 1);
-    by += h; root.add(b);
+    by += h; shelf.add(b);
   });
   spot(0.5, -0.37, 0.28, 0.2, 0.6);
   const pot = shadowy(new Mesh(new CylinderGeometry(0.052, 0.04, 0.09, 32), std({ color: '#b5674a', roughness: 0.85 })));

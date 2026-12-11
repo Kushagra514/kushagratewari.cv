@@ -1,0 +1,44 @@
+---
+// The reading room: a quiet page, apart from the desk, for papers rebuilt or studied closely.
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+import { studies, reading } from '../data/research';
+
+const description = 'Papers Kushagra Tewari has rebuilt from scratch or studied closely: residual networks, backpropagation by hand, and a learned rover suspension.';
+---
+<Base title={`Research notes | ${person.name}`} description={description} reading>
+  <main id="content" class="article study-room">
+    <a class="back" href="/">Back to the desk</a>
+    <h1>Research notes</h1>
+    <p class="kicker">Papers I rebuild to understand, written down slowly. What I expected, what I measured, and what is still open.</p>
+
+    <nav class="study-toc" aria-label="On this page">
+      <ol>{studies.map((s) => (<li><a href={`#${s.id}`}>{s.title}</a></li>))}<li><a href="#reading">On the reading table</a></li></ol>
+    </nav>
+
+    {studies.map((s) => (
+      <section class="study" id={s.id} aria-labelledby={`${s.id}-t`}>
+        <h2 id={`${s.id}-t`}>{s.title}</h2>
+        <p class="study-paper">{s.paper}</p>
+        <p class="study-kind">{s.kind}</p>
+        <h3>The question</h3>
+        <p>{s.question}</p>
+        <h3>What I did</h3>
+        <p>{s.did}</p>
+        <h3>What came out</h3>
+        <ul class="study-found">{s.found.map((f) => <li>{f}</li>)}</ul>
+        <h3>Still open</h3>
+        <p class="study-open">{s.open}</p>
+        {s.href && <p class="study-link"><a href={s.href}>Notes and code on GitHub</a></p>}
+      </section>
+    ))}
+
+    <section class="study" id="reading" aria-labelledby="reading-t">
+      <h2 id="reading-t">On the reading table</h2>
+      <p>AI security, read closely and kept as private notes.</p>
+      <ul class="study-reading">{reading.map((r) => (<li><strong>{r.topic}</strong><span>{r.source}</span></li>))}</ul>
+    </section>
+
+    <p class="study-end"><a href="/">Back to the desk</a></p>
+  </main>
+</Base>
