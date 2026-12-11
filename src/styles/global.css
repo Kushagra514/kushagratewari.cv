@@ -424,24 +424,13 @@ h2:focus { outline: none; }
 html:has(.study-room) .top { background: linear-gradient(#141012 55%, rgb(20 16 18 / 0)); }
 .study-room > * { max-width: 36rem; }
 .study-room .kicker { color: var(--ink-2); }
-.study-toc ol { list-style: none; margin: 0 0 4.5rem; padding: 0; display: grid; gap: 0.35rem; font-style: italic; color: var(--ink-3); }
-.study-toc a { text-decoration: none; }
-.study-toc a::before { content: '\2014\00a0'; color: rgb(255 180 107 / 0.5); }
-.study { padding: 3.2rem 0 1rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
+.study { padding: 2.4rem 0 1rem; border-top: 1px solid var(--rule); scroll-margin-top: 5rem; }
 .study h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); font-weight: 320; letter-spacing: -0.015em; }
-.study-paper { font-style: italic; color: var(--ink-2); margin: 0.9rem 0 0.2rem; font-size: 1.02rem; line-height: 1.5; }
-.study-kind { color: var(--lamp); opacity: 0.8; font-size: 0.95rem; margin-bottom: 2rem; }
-.study h3 { font-family: var(--text); font-style: italic; font-weight: 400; font-size: 1.05rem; color: var(--ink-3); margin: 1.9rem 0 0.4rem; }
+.study-paper { font-style: italic; color: var(--ink-3); margin: 0.7rem 0 0.8rem; font-size: 1.02rem; line-height: 1.5; }
 .study p, .study li { color: var(--ink-2); line-height: 1.78; font-size: 1.16rem; }
-.study-found { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
-.study-found li { padding-left: 1.3rem; position: relative; color: var(--ink); }
-.study-found li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 0.45rem; height: 1px; background: var(--lamp); }
-.study-open { border-left: 2px solid rgb(255 180 107 / 0.35); padding-left: 1.1rem; font-style: italic; }
 .study-link { margin-top: 1.4rem; font-size: 1rem; }
-.study-reading { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 1rem; }
-.study-reading strong { display: block; font-weight: 500; color: var(--ink); }
-.study-reading span { font-style: italic; color: var(--ink-3); font-size: 1.02rem; }
-.study-end { margin-top: 4rem; font-style: italic; color: var(--ink-3); }
+.study-next { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); font-style: italic; color: var(--ink-3); }
+.study-end { margin-top: 3rem; font-style: italic; color: var(--ink-3); }
 .study-end a { text-decoration: none; }
 .file-cv { font-style: italic; }
 .panel-cv { margin-top: 1.1rem; font-style: italic; }
