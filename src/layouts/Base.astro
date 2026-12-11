@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import { person, links } from '../data/site';
+import { person, links, cv } from '../data/site';
 
 interface Props {
   title?: string;
@@ -64,6 +64,7 @@ const personLd = {
         <a class="opt" href="/#work" data-nav="work">Work</a>
         <a class="opt" href="/research/" data-nav="research">Research</a>
         <a class="opt" href="/#contact" data-nav="contact">Contact</a>
+        <a class="opt" href={cv} download data-nav="cv">CV</a>
         <button class="toggle" type="button" data-sound-toggle aria-pressed="false">Sound off</button>
       </nav>
     </header>

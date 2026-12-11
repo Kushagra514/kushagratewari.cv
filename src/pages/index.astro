@@ -7,7 +7,7 @@ import { SONGS as songs } from '../data/songs';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IntervalPlot from '../components/IntervalPlot.astro';
-import { person, links, toolkit, hackathons, practice } from '../data/site';
+import { person, links, toolkit, hackathons, practice, cv } from '../data/site';
 import { career } from '../data/career';
 
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -74,7 +74,7 @@ const deskData = {
           <p>{person.about} Each project here uses leakage-free splits, several seeds and a plain baseline, and the caveat sits next to the number it qualifies.</p>
           <dl class="tools">{toolkit.map((t) => (<><dt>{t.area}</dt><dd>{t.items}</dd></>))}</dl>
           <p class="file-aside">{practice}</p>
-          <p class="file-actions"><button type="button" class="file-run" data-file="ringbreaker">Open the first project</button></p>
+          <p class="file-actions"><button type="button" class="file-run" data-file="ringbreaker">Open the first project</button> <a class="file-cv" href={cv} download>Download my CV (PDF)</a></p>
         </article>
 
         {files.map((p) => (
@@ -97,6 +97,7 @@ const deskData = {
           <h2 tabindex="-1" id="f-contact">Let's talk</h2>
           <p class="file-kicker">Open to AI/ML roles, in Bengaluru, remote or hybrid.</p>
           <ul class="contact">{links.map((l) => (<li><span>{l.label}</span><a href={l.href}>{l.text}</a></li>))}</ul>
+          <p class="file-actions"><a class="file-cv" href={cv} download>Download my CV (PDF)</a></p>
         </article>
       </div>
     </div>
@@ -146,6 +147,7 @@ const deskData = {
   <section class="panel panel-phone" data-panel="phone" aria-labelledby="p-phone">
     <h2 id="p-phone">Contact</h2>
     <ul class="contact">{links.map((l) => (<li><span>{l.label}</span><a href={l.href}>{l.text}</a></li>))}</ul>
+    <p class="panel-cv"><a href={cv} download>Download my CV (PDF)</a></p>
   </section>
 
   <script type="application/json" id="desk-data" set:html={JSON.stringify(deskData)} />

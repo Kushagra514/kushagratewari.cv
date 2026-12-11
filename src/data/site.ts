@@ -10,6 +10,9 @@ export const person = {
   url: 'https://kushagratewari.cv',
 };
 
+/** The one-page CV, built from cv/cv.html with `npm run cv`. */
+export const cv = '/kushagra-tewari-cv.pdf';
+
 export const links = [
   { label: 'Email', href: `mailto:${person.email}`, text: person.email },
   { label: 'GitHub', href: 'https://github.com/Kushagra514', text: 'github.com/Kushagra514' },

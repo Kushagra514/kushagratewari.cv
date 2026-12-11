@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kushagra Tewari, CV</title>
+<meta name="author" content="Kushagra Tewari">
+<meta name="description" content="CV of Kushagra Tewari: machine learning systems, robotics and AI.">
+<!-- Source of public/kushagra-tewari-cv.pdf. Rebuild with: npm run cv
+     Roles and dates from LinkedIn; project figures from the case studies in src/content/work. -->
+<style>
+  @font-face { font-family: 'Newsreader'; src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2'); font-style: normal; }
+  @font-face { font-family: 'Newsreader'; src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2'); font-style: italic; }
+  @font-face { font-family: 'Fraunces'; src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2'); }
+
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  :root { --ink: #1d1a17; --ink-2: #4a443d; --ink-3: #7a7168; --accent: #a4561f; --rule: #d9d1c6; }
+  * { box-sizing: border-box; }
+  html { font-family: 'Newsreader', Georgia, serif; font-size: 9.3pt; line-height: 1.34; color: var(--ink); }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3.2mm; border-bottom: 0.8pt solid var(--ink); }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 24pt; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+  .role { font-style: italic; color: var(--ink-2); font-size: 11pt; margin-top: 1.6mm; }
+  .contact { text-align: right; font-size: 8.8pt; line-height: 1.5; color: var(--ink-2); }
+  .contact a { color: var(--ink); }
+
+  .lede { margin: 3.4mm 0 0; font-size: 10pt; color: var(--ink-2); }
+
+  section { margin-top: 3.6mm; }
+  h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 10.5pt; color: var(--accent); margin: 0 0 1.6mm; padding-bottom: 0.8mm; border-bottom: 0.5pt solid var(--rule); }
+
+  .item { margin-bottom: 1.7mm; break-inside: avoid; }
+  .item:last-child { margin-bottom: 0; }
+  .line { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .what { font-weight: 600; }
+  .what em { font-weight: 400; color: var(--ink-2); }
+  .when { font-style: italic; color: var(--ink-3); white-space: nowrap; font-size: 9pt; }
+  .desc { color: var(--ink-2); margin-top: 0.4mm; }
+  .stack { color: var(--ink-3); font-size: 8.6pt; font-style: italic; margin-top: 0.3mm; }
+  .link { color: var(--ink-3); font-size: 8.6pt; }
+  b { font-weight: 600; color: var(--ink); }
+
+  .two { display: flex; gap: 6mm; }
+  .two > div { flex: 1; }
+  .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: 0.9mm; column-gap: 3mm; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--ink-2); }
+  footer { margin-top: 4mm; font-size: 8.2pt; color: var(--ink-3); font-style: italic; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kushagra Tewari</h1>
+      <p class="role">Machine learning systems · Robotics and AI · Bengaluru</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:kushagratewari.eng@gmail.com">kushagratewari.eng@gmail.com</a><br>
+      <a href="https://kushagratewari.cv">kushagratewari.cv</a><br>
+      <a href="https://github.com/Kushagra514">github.com/Kushagra514</a><br>
+      <a href="https://www.linkedin.com/in/kushagra-tewari-536a92332">linkedin.com/in/kushagra-tewari-536a92332</a>
+    </div>
+  </header>
+
+  <p class="lede">I build ML systems end to end and measure them honestly: leakage-free splits, several seeds, a plain baseline, and the caveat next to the number it qualifies. Open to AI/ML roles in Bengaluru, remote or hybrid.</p>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="line"><p class="what">ROS and Simulation Intern <em>· Spaceborn · part-time, remote</em></p><p class="when">Oct 2026 – present</p></div>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">Founding Team Member <em>· Vyavahaar · part-time, remote</em></p><p class="when">Oct 2026 – present</p></div>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">AI/ML Intern <em>· LettrBlack · internship, remote</em></p><p class="when">Nov 2025 – Feb 2026</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="line"><p class="what">RingBreaker <em>· real-time money-laundering ring detection</em></p><a class="link" href="https://github.com/Kushagra514/ringbreaker">github.com/Kushagra514/ringbreaker</a></div>
+      <p class="desc">Streams payments through Kafka, Redis and LightGBM at about <b>10,000 transactions a second</b>, 1.4 ms median per score; live scores match the offline model bit for bit on 100,000 transactions. Grouping alerts into rings turns <b>1,137 alerts into 151 cases</b>.</p>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">Downshift <em>· LLM distillation with a calibrated cascade</em></p><a class="link" href="https://github.com/Kushagra514/downshift">github.com/Kushagra514/downshift</a></div>
+      <p class="desc">A 22M-parameter MiniLM answers Banking77 queries; Conformal Risk Control decides when to hand off to a LoRA-tuned Qwen2.5-1.5B. Reaches <b>93.8% accuracy</b>, within the teacher's own interval, while escalating only <b>11–19% of queries</b>.</p>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">ClaimSight <em>· cashless health-claim decisions</em></p><span class="link">private repository</span></div>
+      <p class="desc">Reads scanned hospital bills, maps diagnoses to ICD-10, and applies policy wording in a deterministic engine so no LLM does arithmetic. <b>90% of clean bills and 56% of scanned ones</b> pay within 1% of the true amount.</p>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">FreshCast <em>· demand forecasting for quick-commerce dark stores</em></p><a class="link" href="https://github.com/Kushagra514/freshcast">github.com/Kushagra514/freshcast</a></div>
+      <p class="desc">Recovers demand hidden by stockouts across 50,000 store-product series and turns forecasts into shelf-life-aware orders. Forecast error <b>28.4% WAPE against 39.0%</b> for a seasonal naive baseline.</p>
+    </div>
+    <div class="item">
+      <div class="line"><p class="what">Encore <em>· next-track recommendation on 46.5M listens</em></p><a class="link" href="https://github.com/Kushagra514/encore">github.com/Kushagra514/encore</a></div>
+      <p class="desc">SASRec reaches NDCG@10 of 0.137 on a strict last-day split, <b>1.8× the dataset paper's figure</b>; replaying each listener's favourites still wins at 0.211, because 68% of listens are replays.</p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Hackathons</h2>
+      <div class="item">
+        <div class="line"><p class="what">MECH-AI <em>· Forge-X, CMRIT</em></p><p class="when">2026</p></div>
+        <p class="desc"><b>Podium finish</b> among 60+ teams at a 24-hour national deep-tech hackathon: a part described in English becomes a 3D model and a stress simulation.</p>
+      </div>
+      <div class="item">
+        <div class="line"><p class="what">Dadi <em>· Gnani AI challenge</em></p><p class="when">2026</p></div>
+        <p class="desc">An AI grandmother who keeps scam callers busy, in Hindi, English, Kannada and Telugu.</p>
+      </div>
+      <div class="item">
+        <p class="what">TraceProof <em>· AI incident investigation</em></p>
+        <p class="desc">Names the broken Kubernetes service with cited evidence; never named the wrong service across 96 blind faults.</p>
+      </div>
+      <div class="item">
+        <p class="what">ASHA Voice Copilot</p>
+        <p class="desc">Voice-first visit records for community health workers, in five languages.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Research</h2>
+      <div class="item">
+        <p class="what">Deep residual learning, from scratch</p>
+        <p class="desc">Observed degradation on CIFAR-10: Plain-32 trained to about 80.3% against 85.1% for Plain-20; residual comparison next.</p>
+      </div>
+      <div class="item">
+        <p class="what">Backpropagation by hand</p>
+        <p class="desc">Gradients derived without autograd; matched PyTorch to within 1e-6.</p>
+      </div>
+      <div class="item">
+        <p class="what">Active rover suspension with SAC</p>
+        <p class="desc">Paper study towards a Gazebo and ROS reimplementation.</p>
+      </div>
+
+      <h2 style="margin-top:3.6mm">Education</h2>
+      <div class="item">
+        <p class="what">B.E. Robotics and Artificial Intelligence</p>
+        <p class="desc">Bengaluru</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Modelling</dt><dd>PyTorch, LightGBM, graph neural networks, scikit-learn, conformal prediction</dd>
+      <dt>Language models</dt><dd>Hugging Face, LoRA and QLoRA, distillation, retrieval with FAISS, Ollama</dd>
+      <dt>Systems</dt><dd>FastAPI, Kafka and Redpanda, Redis, Docker, Kubernetes, ROS, Gazebo</dd>
+      <dt>Data and MLOps</dt><dd>SQL, Dagster, MLflow, Prometheus</dd>
+      <dt>Languages</dt><dd>Python, C++, Java, TypeScript</dd>
+      <dt>Practice</dt><dd>1,200+ problems solved across 53 contests (codolio.com/profile/Kushu_12)</dd>
+    </dl>
+  </section>
+</body>
+</html>

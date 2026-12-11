@@ -1,7 +1,7 @@
 ---
 // The reading room: a quiet page, apart from the desk, for papers rebuilt or studied closely.
 import Base from '../layouts/Base.astro';
-import { person } from '../data/site';
+import { person, cv } from '../data/site';
 import { studies, reading } from '../data/research';
 
 const description = 'Papers Kushagra Tewari has rebuilt from scratch or studied closely: residual networks, backpropagation by hand, and a learned rover suspension.';
@@ -39,6 +39,6 @@ const description = 'Papers Kushagra Tewari has rebuilt from scratch or studied 
       <ul class="study-reading">{reading.map((r) => (<li><strong>{r.topic}</strong><span>{r.source}</span></li>))}</ul>
     </section>
 
-    <p class="study-end"><a href="/">Back to the desk</a></p>
+    <p class="study-end"><a href="/">Back to the desk</a> or <a href={cv} download>download my CV</a></p>
   </main>
 </Base>
