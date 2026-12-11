@@ -37,7 +37,7 @@ function framing(v: View, portrait: boolean): Framing {
         ? { look: new Vector3(-0.04, 1.08, -0.22), dir: new Vector3(0, 0.24, 1), w: 1.02, h: 0.9, focus: S }
         : { look: new Vector3(0.02, 1.02, -0.2), dir: new Vector3(0.0, 0.2, 1), w: 1.62, h: 0.82, focus: S };
     case 'screen':
-      return { look: S.clone().add(new Vector3(0, 0.006, 0)), dir: new Vector3(0, 0.0, 1), w: SCREEN.w * 1.1, h: SCREEN.h * 1.3, focus: S };
+      return { look: S.clone().add(new Vector3(0, 0.006, 0)), dir: new Vector3(0, 0.0, 1), w: SCREEN.w * 1.05, h: SCREEN.h * 1.24, focus: S };
     case 'board':
       return { look: BOARD.at.clone(), dir: new Vector3(-0.1, -0.04, 1), w: BOARD.w * 1.18, h: BOARD.h * 1.2, focus: BOARD.at };
     case 'notebook': {

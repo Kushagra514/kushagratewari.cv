@@ -52,9 +52,10 @@ const PAPER: Record<string, [string, string]> = {
 const PINS: Record<string, string> = { work: '#7a5aa6', study: '#d9a441', hackathon: '#c8493a', project: '#3f6fa6', next: '#4d8a55' };
 
 export function drawBoard(desk: Desk, data: DeskData) {
-  const cols = data.career.length > 12 ? 5 : 4;
-  const xs = cols === 5 ? [-0.216, -0.108, 0, 0.108, 0.216] : [-0.198, -0.066, 0.066, 0.198];
-  const [cw, ch] = cols === 5 ? [0.1, 0.066] : [0.112, 0.0735];
+  const n = data.career.length;
+  const cols = n > 12 ? 5 : n > 6 ? 4 : 3;
+  const xs = cols === 5 ? [-0.216, -0.108, 0, 0.108, 0.216] : cols === 4 ? [-0.198, -0.066, 0.066, 0.198] : [-0.17, 0, 0.17];
+  const [cw, ch] = cols === 5 ? [0.1, 0.066] : cols === 4 ? [0.112, 0.0735] : [0.138, 0.09];
   const rows = Math.ceil(data.career.length / cols);
   const ys = rows <= 2 ? [0.075, -0.075] : [0.13, -0.002, -0.134];
   const r = rng(5);
