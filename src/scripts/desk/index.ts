@@ -188,7 +188,13 @@ export class Desk {
   // ---- The page on the monitor ---------------------------------------------------------------
   /** Put an element on the 3D screen (or take it off with null). `layer` hosts the CSS3D view. */
   mountScreen(layer: HTMLElement | null, el: HTMLElement | null) {
-    if (this.screenObj) { this.cssScene.remove(this.screenObj); this.screenObj = null; }
+    if (this.screenObj) {
+      // CSS3DObject deletes its element from the page when it leaves the scene; that element may be
+      // the live editor, already moved out to the phone layout, so hand the object a stand-in first.
+      this.screenObj.element = document.createElement('div');
+      this.cssScene.remove(this.screenObj);
+      this.screenObj = null;
+    }
     if (!layer || !el) { this.css.domElement.remove(); return; }
     layer.appendChild(this.css.domElement);
     const obj = new CSS3DObject(el);

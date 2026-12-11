@@ -32,12 +32,12 @@ export const toolkit = [
   { area: 'Speaks', items: 'Hindi (native), English (professional), French and German (elementary)' },
 ];
 
-export interface Build { name: string; short: string; href?: string }
+export interface Build { name: string; short: string; href?: string; /** Shorter name for the file tree. */ file?: string }
 
 export const hackathons: Build[] = [
   { name: 'ASHA Voice Copilot', short: 'Voice-first visit records for community health workers, in five languages.', href: 'https://github.com/Kaushik142006/ASHA-Voice-Copilot' },
   { name: 'MECH-AI', short: 'Describe a part in plain English; get a 3D model and a stress simulation.', href: 'https://github.com/Kushagra514/Mech-v3' },
-  { name: 'Health Misinformation Detection', short: 'Brute Force Hackathon: flags false health claims with NLP and a human check. Python, Flask, TensorFlow.' },
+  { name: 'Health Misinformation Detection', file: 'health-misinfo', short: 'Brute Force Hackathon: flags false health claims with NLP and a human check. Python, Flask, TensorFlow.' },
   { name: 'Dadi', short: 'A scam-awareness practice call with a multilingual grandmother decoy.', href: 'https://huggingface.co/spaces/kushagra123423/dadi-vs-digital-arrest' },
 ];
 

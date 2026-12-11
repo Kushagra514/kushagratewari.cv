@@ -173,6 +173,7 @@ h2:focus { outline: none; }
   padding: 7px 22px; color: var(--s-ink); font: inherit; text-decoration: none; border-left: 2px solid transparent;
 }
 .scr-tree a { color: var(--s-dim); }
+.scr-tree .scr-plain { display: block; padding: 7px 22px; color: rgb(216 222 228 / 0.42); border-left: 2px solid transparent; cursor: help; }
 .scr-tree button:hover, .scr-tree a:hover { background: rgb(255 255 255 / 0.04); color: var(--lamp); }
 .scr-tree [aria-current] { background: rgb(159 211 255 / 0.08); border-left-color: var(--cool); color: #fff; }
 .scr-main { grid-area: main; display: grid; grid-template-rows: 46px 1fr; min-height: 0; overflow: hidden; }
@@ -344,7 +345,8 @@ h2:focus { outline: none; }
 .flat-screen .file p, .flat-screen .file-other { font-size: 1.05rem; }
 .flat-screen .file .plot-row { grid-template-columns: 1fr 3.4rem; row-gap: 0.2rem; font-size: 0.95rem; }
 .flat-screen .file .plot-label { grid-column: 1 / -1; }
-.flat-screen .file .tools { font-size: 1rem; grid-template-columns: 1fr; }
+.flat-screen .file .tools { font-size: 1rem; grid-template-columns: 1fr; gap: 2px 0; }
+.flat-screen .file .tools dd { margin: 0 0 10px; }
 .flat-screen .file-run { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   .look { left: 0.6rem; right: 0.6rem; bottom: 0.8rem; transform: translateY(0.6rem); justify-content: space-between; overflow-x: auto; }
