@@ -429,7 +429,7 @@ html:has(.study-room) .top { background: linear-gradient(#141012 55%, rgb(20 16 
 .study-paper { font-style: italic; color: var(--ink-3); margin: 0.7rem 0 0.8rem; font-size: 1.02rem; line-height: 1.5; }
 .study p, .study li { color: var(--ink-2); line-height: 1.78; font-size: 1.16rem; }
 .study-link { margin-top: 1.4rem; font-size: 1rem; }
-.study-next { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); font-style: italic; color: var(--ink-3); }
+.study-queue { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 1rem; }
 .study-end { margin-top: 3rem; font-style: italic; color: var(--ink-3); }
 .study-end a { text-decoration: none; }
 .file-cv { font-style: italic; }

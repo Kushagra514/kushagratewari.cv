@@ -2,7 +2,7 @@
 // The reading room: a quiet page, apart from the desk, for papers rebuilt or studied closely.
 import Base from '../layouts/Base.astro';
 import { person, cv } from '../data/site';
-import { studies, next } from '../data/research';
+import { studies, queue } from '../data/research';
 
 const description = 'Papers Kushagra Tewari has read and understood: residual networks, backpropagation, and prompt injection.';
 ---
@@ -21,7 +21,10 @@ const description = 'Papers Kushagra Tewari has read and understood: residual ne
       </section>
     ))}
 
-    <p class="study-next">{next}</p>
+    <section class="study" id="next" aria-labelledby="next-t">
+      <h2 id="next-t">On the desk next</h2>
+      <ul class="study-queue">{queue.map((q) => (<li>{q.href ? <a href={q.href}>{q.title}</a> : q.title}</li>))}</ul>
+    </section>
     <p class="study-end"><a href="/">Back to the desk</a> or <a href={cv} download>download my CV</a></p>
   </main>
 </Base>

@@ -37,4 +37,9 @@ export const studies: Study[] = [
   },
 ];
 
-export const next = 'On the desk next: pickle files as an attack surface, through Trail of Bits’ fickling.';
+/** Not read yet: queued for later. */
+export const queue: { title: string; href?: string }[] = [
+  { title: 'RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research', href: 'https://arxiv.org/abs/2612.12838' },
+  { title: 'SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation', href: 'https://arxiv.org/abs/2612.14607' },
+  { title: 'Pickle files as an attack surface, through Trail of Bits’ fickling' },
+];
