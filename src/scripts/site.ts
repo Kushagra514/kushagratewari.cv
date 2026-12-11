@@ -659,6 +659,17 @@ addEventListener('pointermove', (e) => {
   });
 }, { passive: true });
 
+// From across the room, a click anywhere on the monitor sits you down in front of it first.
+// Opening a file already does that, so file buttons keep their own behaviour.
+addEventListener('click', (e) => {
+  const t = e.target instanceof Element ? e.target : null;
+  if (!t?.closest('[data-desk-layer] [data-screen]') || !desk || !onStage() || narrow()) return;
+  if (html.dataset.view === 'screen' || t.closest('[data-file]')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  look('screen');
+}, true);
+
 let downAt: [number, number] | null = null;
 addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
 addEventListener('click', (e) => {

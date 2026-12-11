@@ -137,8 +137,11 @@ export function buildRoom(): Room {
   const screenMat = new MeshBasicMaterial({ color: new Color('#0f1418') });
   const screen = new Mesh(new PlaneGeometry(S.w, S.h), screenMat);
   screen.position.copy(S.at);
-  root.add(bezel, back, neck, foot, screen);
-  hits.set('screen', screen);
+  // the whole monitor (glass, frame and stand) answers a click, not just the glass
+  const monitor = new Group();
+  monitor.add(bezel, back, neck, foot, screen);
+  root.add(monitor);
+  hits.set('screen', monitor);
   spot(S.at.x, S.at.z - 0.04, 0.34, 0.22, 0.6);
 
   // ---- Keyboard ------------------------------------------------------------------------------

@@ -150,6 +150,7 @@ h2:focus { outline: none; }
   -webkit-font-smoothing: antialiased;
 }
 .awake .screen, .flat .screen { opacity: 1; }
+.has-desk:not([data-view='screen']) .desk-layer .screen, .has-desk:not([data-view='screen']) .desk-layer .screen * { cursor: zoom-in; }
 .intro .screen { grid-template-rows: 52px 0fr 1fr; }
 .intro .scr-term { font-size: 34px; padding: 40px 56px; }
 .scr-bar {
