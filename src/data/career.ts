@@ -12,7 +12,7 @@ export interface Pin {
 }
 
 export const career: Pin[] = [
-  { kind: 'study', title: 'B.E. Robotics and AI', note: 'Bengaluru' },
+  { kind: 'study', title: 'B.E. Robotics and AI', note: 'Dayananda Sagar College of Engineering', when: '2024 to 2028' },
   { kind: 'work', title: 'LettrBlack', note: 'AI/ML intern, remote', when: 'Nov 2025 to Feb 2026' },
   { kind: 'project', title: 'TraceProof', note: 'Names the broken service in a Kubernetes outage', file: 'traceproof' },
   { kind: 'project', title: 'RingBreaker', note: 'Money-laundering rings in a live payment stream', file: 'ringbreaker' },

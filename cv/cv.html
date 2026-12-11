@@ -12,10 +12,10 @@
   @font-face { font-family: 'Newsreader'; src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2'); font-style: italic; }
   @font-face { font-family: 'Fraunces'; src: url('../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2'); }
 
-  @page { size: A4; margin: 12mm 15mm 11mm; }
+  @page { size: A4; margin: 9mm 14mm 8mm; }
   :root { --ink: #1d1a17; --ink-2: #4a443d; --ink-3: #7a7168; --accent: #a4561f; --rule: #d9d1c6; }
   * { box-sizing: border-box; }
-  html { font-family: 'Newsreader', Georgia, serif; font-size: 9.3pt; line-height: 1.34; color: var(--ink); }
+  html { font-family: 'Newsreader', Georgia, serif; font-size: 9.1pt; line-height: 1.3; color: var(--ink); }
   body { margin: 0; }
   a { color: inherit; text-decoration: none; }
   p { margin: 0; }
@@ -28,7 +28,7 @@
 
   .lede { margin: 3.4mm 0 0; font-size: 10pt; color: var(--ink-2); }
 
-  section { margin-top: 3.6mm; }
+  section { margin-top: 3mm; }
   h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 10.5pt; color: var(--accent); margin: 0 0 1.6mm; padding-bottom: 0.8mm; border-bottom: 0.5pt solid var(--rule); }
 
   .item { margin-bottom: 1.7mm; break-inside: avoid; }
@@ -44,7 +44,7 @@
 
   .two { display: flex; gap: 6mm; }
   .two > div { flex: 1; }
-  .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: 0.9mm; column-gap: 3mm; }
+  .skills { display: grid; grid-template-columns: 30mm 1fr; row-gap: 0.9mm; column-gap: 3mm; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; color: var(--ink-2); }
   footer { margin-top: 4mm; font-size: 8.2pt; color: var(--ink-3); font-style: italic; }
@@ -108,30 +108,34 @@
       <h2>Hackathons</h2>
       <div class="item">
         <div class="line"><p class="what">MECH-AI <em>· Forge-X, CMRIT</em></p><p class="when">2026</p></div>
-        <p class="desc"><b>Podium finish</b> among 60+ teams at a 24-hour national deep-tech hackathon: a part described in English becomes a 3D model and a stress simulation.</p>
+        <p class="desc"><b>Podium finish</b> among 60+ teams in 24 hours: a part described in English becomes a 3D model and stress test.</p>
       </div>
       <div class="item">
         <div class="line"><p class="what">Dadi <em>· Gnani AI challenge</em></p><p class="when">2026</p></div>
-        <p class="desc">An AI grandmother who keeps scam callers busy, in Hindi, English, Kannada and Telugu.</p>
+        <p class="desc">AI grandmother who keeps scam callers busy, in four Indian languages.</p>
       </div>
       <div class="item">
         <p class="what">TraceProof <em>· AI incident investigation</em></p>
-        <p class="desc">Names the broken Kubernetes service with cited evidence; never named the wrong service across 96 blind faults.</p>
+        <p class="desc">Names the broken Kubernetes service with cited evidence; no wrong service named in 96 blind faults.</p>
       </div>
       <div class="item">
         <p class="what">ASHA Voice Copilot</p>
-        <p class="desc">Voice-first visit records for community health workers, in five languages.</p>
+        <p class="desc">Voice-first visit records for health workers.</p>
+      </div>
+      <div class="item">
+        <p class="what">Health Misinformation Detection <em>· Brute Force Hackathon</em></p>
+        <p class="desc">Flags false health claims: NLP plus a human check.</p>
       </div>
     </div>
     <div>
       <h2>Research</h2>
       <div class="item">
         <p class="what">Deep residual learning, from scratch</p>
-        <p class="desc">Observed degradation on CIFAR-10: Plain-32 trained to about 80.3% against 85.1% for Plain-20; residual comparison next.</p>
+        <p class="desc">CIFAR-10 degradation observed: Plain-32 about 80.3% vs 85.1% for Plain-20; residual run next.</p>
       </div>
       <div class="item">
         <p class="what">Backpropagation by hand</p>
-        <p class="desc">Gradients derived without autograd; matched PyTorch to within 1e-6.</p>
+        <p class="desc">No autograd; matched PyTorch to within 1e-6.</p>
       </div>
       <div class="item">
         <p class="what">Active rover suspension with SAC</p>
@@ -140,8 +144,20 @@
 
       <h2 style="margin-top:3.6mm">Education</h2>
       <div class="item">
-        <p class="what">B.E. Robotics and Artificial Intelligence</p>
-        <p class="desc">Bengaluru</p>
+        <div class="line"><p class="what">B.E. Robotics and Artificial Intelligence</p><p class="when">2024 – 2028</p></div>
+        <p class="desc">Dayananda Sagar College of Engineering, Bengaluru</p>
+      </div>
+      <div class="item">
+        <div class="line"><p class="what">Senior secondary, CBSE</p><p class="when">2022 – 2024</p></div>
+        <p class="desc">Schooling at Stella Maris Inter College, 2012 – 2022</p>
+      </div>
+
+      <h2 style="margin-top:3.6mm">Certifications</h2>
+      <div class="item">
+        <div class="line"><p class="what">Prompt Design in Vertex AI <em>· Google skill badge</em></p><p class="when">Sep 2026</p></div>
+      </div>
+      <div class="item">
+        <p class="what">100 Days of Code: Python Pro Bootcamp <em>· Udemy</em></p>
       </div>
     </div>
   </section>
@@ -151,10 +167,10 @@
     <dl class="skills">
       <dt>Modelling</dt><dd>PyTorch, LightGBM, graph neural networks, scikit-learn, conformal prediction</dd>
       <dt>Language models</dt><dd>Hugging Face, LoRA and QLoRA, distillation, retrieval with FAISS, Ollama</dd>
-      <dt>Systems</dt><dd>FastAPI, Kafka and Redpanda, Redis, Docker, Kubernetes, ROS, Gazebo</dd>
-      <dt>Data and MLOps</dt><dd>SQL, Dagster, MLflow, Prometheus</dd>
-      <dt>Languages</dt><dd>Python, C++, Java, TypeScript</dd>
-      <dt>Practice</dt><dd>1,200+ problems solved across 53 contests (codolio.com/profile/Kushu_12)</dd>
+      <dt>Systems and MLOps</dt><dd>FastAPI, Kafka and Redpanda, Redis, Docker, Kubernetes, SQL, Dagster, MLflow, Prometheus</dd>
+      <dt>Robotics</dt><dd>ROS, Gazebo, simulation</dd>
+      <dt>Programming</dt><dd>Python, C++, Java, TypeScript; DSA, 1,200+ problems across 53 contests (codolio.com/profile/Kushu_12)</dd>
+      <dt>Spoken</dt><dd>Hindi (native), English (professional), French and German (elementary)</dd>
     </dl>
   </section>
 </body>

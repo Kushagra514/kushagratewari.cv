@@ -7,7 +7,7 @@ import { SONGS as songs } from '../data/songs';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IntervalPlot from '../components/IntervalPlot.astro';
-import { person, links, toolkit, hackathons, practice, cv } from '../data/site';
+import { person, links, toolkit, hackathons, practice, cv, certifications } from '../data/site';
 import { career } from '../data/career';
 
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -58,7 +58,7 @@ const deskData = {
         <li class="scr-dir"><span>hackathons</span>
           <ul>
             <li><button type="button" data-file="traceproof">traceproof</button></li>
-            {hackathons.map((h) => (<li><a href={h.href}>{h.name.toLowerCase().replace(/\s+/g, '-')}</a></li>))}
+            {hackathons.map((h) => (<li>{h.href ? <a href={h.href}>{h.name.toLowerCase().replace(/\s+/g, '-')}</a> : <span title={h.short}>{h.name.toLowerCase().replace(/\s+/g, '-')}</span>}</li>))}
           </ul>
         </li>
         <li><button type="button" data-file="contact">contact.md</button></li>
@@ -73,7 +73,7 @@ const deskData = {
           <p class="file-kicker">{person.line}</p>
           <p>{person.about} Each project here uses leakage-free splits, several seeds and a plain baseline, and the caveat sits next to the number it qualifies.</p>
           <dl class="tools">{toolkit.map((t) => (<><dt>{t.area}</dt><dd>{t.items}</dd></>))}</dl>
-          <p class="file-aside">{practice}</p>
+          <p class="file-aside">{practice} Certified: {certifications.map((c) => `${c.what} (${c.who}${c.when ? ', ' + c.when : ''})`).join('; ')}.</p>
           <p class="file-actions"><button type="button" class="file-run" data-file="ringbreaker">Open the first project</button> <a class="file-cv" href={cv} download>Download my CV (PDF)</a></p>
         </article>
 

@@ -26,9 +26,11 @@ const personLd = {
   url: person.url,
   email: `mailto:${person.email}`,
   jobTitle: 'B.E. Robotics and AI student',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Dayananda Sagar College of Engineering' },
+  knowsLanguage: ['hi', 'en', 'fr', 'de'],
   description: `${person.line} ${person.about}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-  knowsAbout: ['Machine learning systems', 'AI security', 'Generative AI', 'Conformal prediction', 'Graph neural networks'],
+  knowsAbout: ['Machine learning systems', 'Physical AI', 'Robot Operating System (ROS)', 'C++', 'AI security', 'Generative AI', 'Conformal prediction', 'Graph neural networks'],
   sameAs: links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
 };
 ---
