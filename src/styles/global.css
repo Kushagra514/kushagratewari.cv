@@ -315,6 +315,10 @@ h2:focus { outline: none; }
 .queue [aria-current]::before { content: '\266a'; color: var(--lamp); }
 .spotify-slot { margin-top: 0.4rem; }
 .spotify-slot iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
+/* Zoomed in on a wide window, the monitor takes the room: the header and dock step aside (Back and Esc remain). */
+@media (min-width: 760px) and (min-aspect-ratio: 9/10) {
+  .has-desk.on-stage[data-view='screen'] .top, .has-desk.on-stage[data-view='screen'] .look { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
+}
 .has-desk[data-view]:not([data-view='desk']) .veil,
 .has-desk[data-view='screen'] .veil { background: radial-gradient(130% 100% at 70% 50%, transparent 40%, rgb(var(--scrim) / 0.5)); }
 .has-desk[data-view='board'] .veil, .has-desk[data-view='notebook'] .veil, .has-desk[data-view='record'] .veil, .has-desk[data-view='phone'] .veil {
